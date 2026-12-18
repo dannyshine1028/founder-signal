@@ -1,0 +1,25 @@
+{
+  "university": "Harbor University (fictional)",
+  "academic_year": "2026–2027",
+  "synthetic": true,
+  "source_url": "",
+  "programs": [
+    {"id": "informatics", "faculty": "Computing", "name": "Information Systems", "description": "Design software, analyze data, solve logic problems and build reliable digital tools for ventures.", "areas": ["systems", "data"]},
+    {"id": "business", "faculty": "Business", "name": "Entrepreneurship & Management", "description": "Understand customer needs, test business ideas, interpret market evidence and evaluate pricing and venture decisions.", "areas": ["business", "data", "people", "organization"]},
+    {"id": "design", "faculty": "Creative Studies", "name": "Interaction & Service Design", "description": "Understand people, explore visual ideas, prototype products, communicate concepts and test user experiences.", "areas": ["design", "people", "systems"]}
+  ],
+  "courses": [
+    {"id":"INF101","program":"informatics","title":"Programming Foundations","description":"Use logic, algorithms and basic programming to build small tools.","areas":["systems"],"min_year":1,"terms":["spring","fall"],"credits":3,"hours":3,"prerequisites":[]},
+    {"id":"INF110","program":"informatics","title":"Data Literacy","description":"Interpret tables, proportions and basic statistics to inform decisions.","areas":["data"],"min_year":1,"terms":["spring","fall"],"credits":2,"hours":2,"prerequisites":[]},
+    {"id":"INF201","program":"informatics","title":"Applied Analytics","description":"Analyze venture datasets and evaluate evidence with reproducible methods.","areas":["data","systems"],"min_year":2,"terms":["spring"],"credits":3,"hours":4,"prerequisites":["INF110"]},
+    {"id":"INF220","program":"informatics","title":"Application Prototyping","description":"Build and test a client-facing software prototype.","areas":["systems","design"],"min_year":2,"terms":["fall"],"credits":3,"hours":4,"prerequisites":["INF101"]},
+    {"id":"BUS101","program":"business","title":"Entrepreneurship Foundations","description":"Explore customer problems, product hypotheses and small validation experiments.","areas":["business","people"],"min_year":1,"terms":["spring","fall"],"credits":2,"hours":2,"prerequisites":[]},
+    {"id":"BUS110","program":"business","title":"Unit Economics & Pricing","description":"Calculate contribution margin, break-even and design a price validation experiment.","areas":["business","data"],"min_year":1,"terms":["spring","fall"],"credits":3,"hours":3,"prerequisites":[]},
+    {"id":"BUS201","program":"business","title":"Customer Discovery","description":"Interview prospective users, organize evidence and challenge market assumptions.","areas":["people","business"],"min_year":2,"terms":["spring","fall"],"credits":3,"hours":3,"prerequisites":["BUS101"]},
+    {"id":"BUS220","program":"business","title":"Venture Finance","description":"Evaluate startup costs, scenario models and budgets.","areas":["business","data","organization"],"min_year":2,"terms":["fall"],"credits":3,"hours":4,"prerequisites":["BUS110"]},
+    {"id":"DES101","program":"design","title":"Visual Communication","description":"Communicate ideas with visual hierarchy, sketches and accessible layouts.","areas":["design","people"],"min_year":1,"terms":["spring","fall"],"credits":2,"hours":2,"prerequisites":[]},
+    {"id":"DES110","program":"design","title":"Design Research","description":"Observe user needs, gather evidence and frame useful design problems.","areas":["people","design"],"min_year":1,"terms":["spring","fall"],"credits":3,"hours":3,"prerequisites":[]},
+    {"id":"DES201","program":"design","title":"Interaction Prototyping","description":"Create and evaluate interactive product prototypes with users.","areas":["design","systems"],"min_year":2,"terms":["spring"],"credits":3,"hours":4,"prerequisites":["DES110"]},
+    {"id":"DES220","program":"design","title":"Service Design Studio","description":"Prototype and validate a service with a customer journey and feedback.","areas":["design","people","business"],"min_year":2,"terms":["fall"],"credits":3,"hours":4,"prerequisites":["DES101","DES110"]}
+  ]
+}

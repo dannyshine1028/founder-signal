@@ -27,7 +27,7 @@ class Recorder:
         self.frames.append((path, moment))
         self.session.send("Page.screencastFrameAck", {"sessionId":event["sessionId"]})
 
-    def finish(self):
+    def finish(self, output=ROOT/"docs"/"demo.mp4"):
         end = time.monotonic()
         self.session.send("Page.stopScreencast")
         if len(self.frames) < 2:
@@ -39,7 +39,7 @@ class Recorder:
                 out.write(f"file '{path.as_posix()}'\nduration {max(.04, following-moment):.6f}\n")
             out.write(f"file '{self.frames[-1][0].as_posix()}'\n")
         subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-f","concat","-safe","0","-i",str(concat),
-                        "-vf","fps=25","-c:v","libx264","-preset","fast","-crf","22","-pix_fmt","yuv420p","-movflags","+faststart",str(ROOT/"docs"/"demo.mp4")],check=True)
+                        "-vf","fps=25","-c:v","libx264","-preset","fast","-crf","22","-pix_fmt","yuv420p","-movflags","+faststart",str(output)],check=True)
 
 
 def caption(page, title, text, recording, seconds=0):

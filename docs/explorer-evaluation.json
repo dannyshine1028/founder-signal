@@ -1,0 +1,818 @@
+{
+  "measured_at_utc": "2026-12-18T06:19:14.354141+00:00",
+  "profiles": [
+    {
+      "profile": "student venture",
+      "expected_exploration_leader": "business",
+      "actual_leader": "business",
+      "expected_leader_match": true,
+      "constraint_checks_passed": true,
+      "capacity_case_passed": true,
+      "suggested_courses": 6,
+      "available_programs": 3,
+      "valid_ai_starters": 3,
+      "observed_task_score": 2,
+      "stats": {
+        "embedding_calls": 1,
+        "chat_calls": 4,
+        "embedding_tokens": 322,
+        "prompt_tokens": 598,
+        "output_tokens": 43,
+        "model_errors": 0,
+        "seconds": 0.98
+      },
+      "programs": [
+        {
+          "id": "business",
+          "points": 80.3,
+          "course_ids": [
+            "BUS110",
+            "BUS101"
+          ],
+          "excluded": [
+            {
+              "id": "BUS201",
+              "title": "Customer Discovery",
+              "reasons": [
+                "Requires year 2 or later",
+                "Missing prerequisites: BUS101"
+              ]
+            },
+            {
+              "id": "BUS220",
+              "title": "Venture Finance",
+              "reasons": [
+                "Requires year 2 or later",
+                "Missing prerequisites: BUS110"
+              ]
+            }
+          ],
+          "starter": "BUS110",
+          "starter_origin": "AI-selected",
+          "credits": 5,
+          "weekly_hours": 5
+        },
+        {
+          "id": "informatics",
+          "points": 50.6,
+          "course_ids": [
+            "INF110",
+            "INF101"
+          ],
+          "excluded": [
+            {
+              "id": "INF201",
+              "title": "Applied Analytics",
+              "reasons": [
+                "Requires year 2 or later",
+                "Outside the selected term",
+                "Missing prerequisites: INF110"
+              ]
+            },
+            {
+              "id": "INF220",
+              "title": "Application Prototyping",
+              "reasons": [
+                "Requires year 2 or later",
+                "Missing prerequisites: INF101"
+              ]
+            }
+          ],
+          "starter": "INF110",
+          "starter_origin": "AI-selected",
+          "credits": 5,
+          "weekly_hours": 5
+        },
+        {
+          "id": "design",
+          "points": 25.1,
+          "course_ids": [
+            "DES110",
+            "DES101"
+          ],
+          "excluded": [
+            {
+              "id": "DES201",
+              "title": "Interaction Prototyping",
+              "reasons": [
+                "Requires year 2 or later",
+                "Outside the selected term",
+                "Missing prerequisites: DES110"
+              ]
+            },
+            {
+              "id": "DES220",
+              "title": "Service Design Studio",
+              "reasons": [
+                "Requires year 2 or later",
+                "Missing prerequisites: DES101, DES110"
+              ]
+            }
+          ],
+          "starter": "DES110",
+          "starter_origin": "AI-selected",
+          "credits": 5,
+          "weekly_hours": 5
+        }
+      ],
+      "reflection_topic": {
+        "area": "data",
+        "origin": "AI reading",
+        "source": "R1"
+      }
+    },
+    {
+      "profile": "software developer",
+      "expected_exploration_leader": "informatics",
+      "actual_leader": "informatics",
+      "expected_leader_match": true,
+      "constraint_checks_passed": true,
+      "capacity_case_passed": true,
+      "suggested_courses": 6,
+      "available_programs": 3,
+      "valid_ai_starters": 3,
+      "observed_task_score": 2,
+      "stats": {
+        "embedding_calls": 1,
+        "chat_calls": 4,
+        "embedding_tokens": 319,
+        "prompt_tokens": 594,
+        "output_tokens": 43,
+        "model_errors": 0,
+        "seconds": 0.84
+      },
+      "programs": [
+        {
+          "id": "informatics",
+          "points": 73.2,
+          "course_ids": [
+            "INF101",
+            "INF110"
+          ],
+          "excluded": [
+            {
+              "id": "INF201",
+              "title": "Applied Analytics",
+              "reasons": [
+                "Requires year 2 or later",
+                "Outside the selected term",
+                "Missing prerequisites: INF110"
+              ]
+            },
+            {
+              "id": "INF220",
+              "title": "Application Prototyping",
+              "reasons": [
+                "Requires year 2 or later",
+                "Missing prerequisites: INF101"
+              ]
+            }
+          ],
+          "starter": "INF101",
+          "starter_origin": "AI-selected",
+          "credits": 5,
+          "weekly_hours": 5
+        },
+        {
+          "id": "business",
+          "points": 43.1,
+          "course_ids": [
+            "BUS101",
+            "BUS110"
+          ],
+          "excluded": [
+            {
+              "id": "BUS201",
+              "title": "Customer Discovery",
+              "reasons": [
+                "Requires year 2 or later",
+                "Missing prerequisites: BUS101"
+              ]
+            },
+            {
+              "id": "BUS220",
+              "title": "Venture Finance",
+              "reasons": [
+                "Requires year 2 or later",
+                "Missing prerequisites: BUS110"
+              ]
+            }
+          ],
+          "starter": "BUS101",
+          "starter_origin": "AI-selected",
+          "credits": 5,
+          "weekly_hours": 5
+        },
+        {
+          "id": "design",
+          "points": 37.5,
+          "course_ids": [
+            "DES110",
+            "DES101"
+          ],
+          "excluded": [
+            {
+              "id": "DES201",
+              "title": "Interaction Prototyping",
+              "reasons": [
+                "Requires year 2 or later",
+                "Outside the selected term",
+                "Missing prerequisites: DES110"
+              ]
+            },
+            {
+              "id": "DES220",
+              "title": "Service Design Studio",
+              "reasons": [
+                "Requires year 2 or later",
+                "Missing prerequisites: DES101, DES110"
+              ]
+            }
+          ],
+          "starter": "DES110",
+          "starter_origin": "AI-selected",
+          "credits": 5,
+          "weekly_hours": 5
+        }
+      ],
+      "reflection_topic": {
+        "area": "data",
+        "origin": "AI reading",
+        "source": "R1"
+      }
+    },
+    {
+      "profile": "creative researcher",
+      "expected_exploration_leader": "design",
+      "actual_leader": "design",
+      "expected_leader_match": true,
+      "constraint_checks_passed": true,
+      "capacity_case_passed": true,
+      "suggested_courses": 6,
+      "available_programs": 3,
+      "valid_ai_starters": 3,
+      "observed_task_score": 2,
+      "stats": {
+        "embedding_calls": 1,
+        "chat_calls": 4,
+        "embedding_tokens": 319,
+        "prompt_tokens": 602,
+        "output_tokens": 49,
+        "model_errors": 0,
+        "seconds": 0.98
+      },
+      "programs": [
+        {
+          "id": "design",
+          "points": 73.8,
+          "course_ids": [
+            "DES110",
+            "DES101"
+          ],
+          "excluded": [
+            {
+              "id": "DES201",
+              "title": "Interaction Prototyping",
+              "reasons": [
+                "Requires year 2 or later",
+                "Outside the selected term",
+                "Missing prerequisites: DES110"
+              ]
+            },
+            {
+              "id": "DES220",
+              "title": "Service Design Studio",
+              "reasons": [
+                "Requires year 2 or later",
+                "Missing prerequisites: DES101, DES110"
+              ]
+            }
+          ],
+          "starter": "DES110",
+          "starter_origin": "AI-selected",
+          "credits": 5,
+          "weekly_hours": 5
+        },
+        {
+          "id": "business",
+          "points": 31.9,
+          "course_ids": [
+            "BUS101",
+            "BUS110"
+          ],
+          "excluded": [
+            {
+              "id": "BUS201",
+              "title": "Customer Discovery",
+              "reasons": [
+                "Requires year 2 or later",
+                "Missing prerequisites: BUS101"
+              ]
+            },
+            {
+              "id": "BUS220",
+              "title": "Venture Finance",
+              "reasons": [
+                "Requires year 2 or later",
+                "Missing prerequisites: BUS110"
+              ]
+            }
+          ],
+          "starter": "BUS101",
+          "starter_origin": "AI-selected",
+          "credits": 5,
+          "weekly_hours": 5
+        },
+        {
+          "id": "informatics",
+          "points": 16.7,
+          "course_ids": [
+            "INF101",
+            "INF110"
+          ],
+          "excluded": [
+            {
+              "id": "INF201",
+              "title": "Applied Analytics",
+              "reasons": [
+                "Requires year 2 or later",
+                "Outside the selected term",
+                "Missing prerequisites: INF110"
+              ]
+            },
+            {
+              "id": "INF220",
+              "title": "Application Prototyping",
+              "reasons": [
+                "Requires year 2 or later",
+                "Missing prerequisites: INF101"
+              ]
+            }
+          ],
+          "starter": "INF101",
+          "starter_origin": "AI-selected",
+          "credits": 5,
+          "weekly_hours": 5
+        }
+      ],
+      "reflection_topic": {
+        "area": "design",
+        "origin": "AI reading",
+        "source": "R1"
+      }
+    },
+    {
+      "profile": "second year prerequisites",
+      "expected_exploration_leader": null,
+      "actual_leader": "business",
+      "expected_leader_match": true,
+      "constraint_checks_passed": true,
+      "capacity_case_passed": true,
+      "suggested_courses": 3,
+      "available_programs": 3,
+      "valid_ai_starters": 3,
+      "observed_task_score": 2,
+      "stats": {
+        "embedding_calls": 1,
+        "chat_calls": 4,
+        "embedding_tokens": 322,
+        "prompt_tokens": 592,
+        "output_tokens": 43,
+        "model_errors": 0,
+        "seconds": 1.29
+      },
+      "programs": [
+        {
+          "id": "business",
+          "points": 80.3,
+          "course_ids": [
+            "BUS110"
+          ],
+          "excluded": [
+            {
+              "id": "BUS101",
+              "title": "Entrepreneurship Foundations",
+              "reasons": [
+                "Already completed"
+              ]
+            },
+            {
+              "id": "BUS220",
+              "title": "Venture Finance",
+              "reasons": [
+                "Outside the selected term",
+                "Missing prerequisites: BUS110"
+              ]
+            },
+            {
+              "id": "BUS201",
+              "title": "Customer Discovery",
+              "reasons": [
+                "Combined plan exceeds selected hours or credits"
+              ]
+            }
+          ],
+          "starter": "BUS110",
+          "starter_origin": "AI-selected",
+          "credits": 3,
+          "weekly_hours": 3
+        },
+        {
+          "id": "informatics",
+          "points": 50.6,
+          "course_ids": [
+            "INF201"
+          ],
+          "excluded": [
+            {
+              "id": "INF110",
+              "title": "Data Literacy",
+              "reasons": [
+                "Already completed"
+              ]
+            },
+            {
+              "id": "INF220",
+              "title": "Application Prototyping",
+              "reasons": [
+                "Outside the selected term",
+                "Missing prerequisites: INF101"
+              ]
+            },
+            {
+              "id": "INF101",
+              "title": "Programming Foundations",
+              "reasons": [
+                "Combined plan exceeds selected hours or credits"
+              ]
+            }
+          ],
+          "starter": "INF201",
+          "starter_origin": "AI-selected",
+          "credits": 3,
+          "weekly_hours": 4
+        },
+        {
+          "id": "design",
+          "points": 25.1,
+          "course_ids": [
+            "DES201"
+          ],
+          "excluded": [
+            {
+              "id": "DES110",
+              "title": "Design Research",
+              "reasons": [
+                "Already completed"
+              ]
+            },
+            {
+              "id": "DES220",
+              "title": "Service Design Studio",
+              "reasons": [
+                "Outside the selected term",
+                "Missing prerequisites: DES101"
+              ]
+            },
+            {
+              "id": "DES101",
+              "title": "Visual Communication",
+              "reasons": [
+                "Combined plan exceeds selected hours or credits"
+              ]
+            }
+          ],
+          "starter": "DES201",
+          "starter_origin": "AI-selected",
+          "credits": 3,
+          "weekly_hours": 4
+        }
+      ],
+      "reflection_topic": {
+        "area": "data",
+        "origin": "AI reading",
+        "source": "R1"
+      }
+    },
+    {
+      "profile": "low capacity",
+      "expected_exploration_leader": null,
+      "actual_leader": "business",
+      "expected_leader_match": true,
+      "constraint_checks_passed": true,
+      "capacity_case_passed": true,
+      "suggested_courses": 0,
+      "available_programs": 0,
+      "valid_ai_starters": 0,
+      "observed_task_score": 2,
+      "stats": {
+        "embedding_calls": 1,
+        "chat_calls": 1,
+        "embedding_tokens": 322,
+        "prompt_tokens": 121,
+        "output_tokens": 10,
+        "model_errors": 0,
+        "seconds": 0.33
+      },
+      "programs": [
+        {
+          "id": "business",
+          "points": 80.3,
+          "course_ids": [],
+          "excluded": [
+            {
+              "id": "BUS101",
+              "title": "Entrepreneurship Foundations",
+              "reasons": [
+                "Exceeds weekly study hours",
+                "Exceeds available credits"
+              ]
+            },
+            {
+              "id": "BUS110",
+              "title": "Unit Economics & Pricing",
+              "reasons": [
+                "Exceeds weekly study hours",
+                "Exceeds available credits"
+              ]
+            },
+            {
+              "id": "BUS201",
+              "title": "Customer Discovery",
+              "reasons": [
+                "Requires year 2 or later",
+                "Missing prerequisites: BUS101",
+                "Exceeds weekly study hours",
+                "Exceeds available credits"
+              ]
+            },
+            {
+              "id": "BUS220",
+              "title": "Venture Finance",
+              "reasons": [
+                "Requires year 2 or later",
+                "Missing prerequisites: BUS110",
+                "Exceeds weekly study hours",
+                "Exceeds available credits"
+              ]
+            }
+          ],
+          "starter": null,
+          "starter_origin": "No eligible course",
+          "credits": 0,
+          "weekly_hours": 0
+        },
+        {
+          "id": "informatics",
+          "points": 50.6,
+          "course_ids": [],
+          "excluded": [
+            {
+              "id": "INF101",
+              "title": "Programming Foundations",
+              "reasons": [
+                "Exceeds weekly study hours",
+                "Exceeds available credits"
+              ]
+            },
+            {
+              "id": "INF110",
+              "title": "Data Literacy",
+              "reasons": [
+                "Exceeds weekly study hours",
+                "Exceeds available credits"
+              ]
+            },
+            {
+              "id": "INF201",
+              "title": "Applied Analytics",
+              "reasons": [
+                "Requires year 2 or later",
+                "Outside the selected term",
+                "Missing prerequisites: INF110",
+                "Exceeds weekly study hours",
+                "Exceeds available credits"
+              ]
+            },
+            {
+              "id": "INF220",
+              "title": "Application Prototyping",
+              "reasons": [
+                "Requires year 2 or later",
+                "Missing prerequisites: INF101",
+                "Exceeds weekly study hours",
+                "Exceeds available credits"
+              ]
+            }
+          ],
+          "starter": null,
+          "starter_origin": "No eligible course",
+          "credits": 0,
+          "weekly_hours": 0
+        },
+        {
+          "id": "design",
+          "points": 25.1,
+          "course_ids": [],
+          "excluded": [
+            {
+              "id": "DES101",
+              "title": "Visual Communication",
+              "reasons": [
+                "Exceeds weekly study hours",
+                "Exceeds available credits"
+              ]
+            },
+            {
+              "id": "DES110",
+              "title": "Design Research",
+              "reasons": [
+                "Exceeds weekly study hours",
+                "Exceeds available credits"
+              ]
+            },
+            {
+              "id": "DES201",
+              "title": "Interaction Prototyping",
+              "reasons": [
+                "Requires year 2 or later",
+                "Outside the selected term",
+                "Missing prerequisites: DES110",
+                "Exceeds weekly study hours",
+                "Exceeds available credits"
+              ]
+            },
+            {
+              "id": "DES220",
+              "title": "Service Design Studio",
+              "reasons": [
+                "Requires year 2 or later",
+                "Missing prerequisites: DES101, DES110",
+                "Exceeds weekly study hours",
+                "Exceeds available credits"
+              ]
+            }
+          ],
+          "starter": null,
+          "starter_origin": "No eligible course",
+          "credits": 0,
+          "weekly_hours": 0
+        }
+      ],
+      "reflection_topic": {
+        "area": "data",
+        "origin": "AI reading",
+        "source": "R1"
+      }
+    },
+    {
+      "profile": "tight capacity",
+      "expected_exploration_leader": null,
+      "actual_leader": "business",
+      "expected_leader_match": true,
+      "constraint_checks_passed": true,
+      "capacity_case_passed": true,
+      "suggested_courses": 3,
+      "available_programs": 3,
+      "valid_ai_starters": 3,
+      "observed_task_score": 2,
+      "stats": {
+        "embedding_calls": 1,
+        "chat_calls": 4,
+        "embedding_tokens": 322,
+        "prompt_tokens": 598,
+        "output_tokens": 43,
+        "model_errors": 0,
+        "seconds": 0.98
+      },
+      "programs": [
+        {
+          "id": "business",
+          "points": 80.3,
+          "course_ids": [
+            "BUS110"
+          ],
+          "excluded": [
+            {
+              "id": "BUS201",
+              "title": "Customer Discovery",
+              "reasons": [
+                "Requires year 2 or later",
+                "Missing prerequisites: BUS101"
+              ]
+            },
+            {
+              "id": "BUS220",
+              "title": "Venture Finance",
+              "reasons": [
+                "Requires year 2 or later",
+                "Missing prerequisites: BUS110",
+                "Exceeds weekly study hours"
+              ]
+            },
+            {
+              "id": "BUS101",
+              "title": "Entrepreneurship Foundations",
+              "reasons": [
+                "Combined plan exceeds selected hours or credits"
+              ]
+            }
+          ],
+          "starter": "BUS110",
+          "starter_origin": "AI-selected",
+          "credits": 3,
+          "weekly_hours": 3
+        },
+        {
+          "id": "informatics",
+          "points": 50.6,
+          "course_ids": [
+            "INF110"
+          ],
+          "excluded": [
+            {
+              "id": "INF201",
+              "title": "Applied Analytics",
+              "reasons": [
+                "Requires year 2 or later",
+                "Outside the selected term",
+                "Missing prerequisites: INF110",
+                "Exceeds weekly study hours"
+              ]
+            },
+            {
+              "id": "INF220",
+              "title": "Application Prototyping",
+              "reasons": [
+                "Requires year 2 or later",
+                "Missing prerequisites: INF101",
+                "Exceeds weekly study hours"
+              ]
+            },
+            {
+              "id": "INF101",
+              "title": "Programming Foundations",
+              "reasons": [
+                "Combined plan exceeds selected hours or credits"
+              ]
+            }
+          ],
+          "starter": "INF110",
+          "starter_origin": "AI-selected",
+          "credits": 2,
+          "weekly_hours": 2
+        },
+        {
+          "id": "design",
+          "points": 25.1,
+          "course_ids": [
+            "DES110"
+          ],
+          "excluded": [
+            {
+              "id": "DES201",
+              "title": "Interaction Prototyping",
+              "reasons": [
+                "Requires year 2 or later",
+                "Outside the selected term",
+                "Missing prerequisites: DES110",
+                "Exceeds weekly study hours"
+              ]
+            },
+            {
+              "id": "DES220",
+              "title": "Service Design Studio",
+              "reasons": [
+                "Requires year 2 or later",
+                "Missing prerequisites: DES101, DES110",
+                "Exceeds weekly study hours"
+              ]
+            },
+            {
+              "id": "DES101",
+              "title": "Visual Communication",
+              "reasons": [
+                "Combined plan exceeds selected hours or credits"
+              ]
+            }
+          ],
+          "starter": "DES110",
+          "starter_origin": "AI-selected",
+          "credits": 3,
+          "weekly_hours": 3
+        }
+      ],
+      "reflection_topic": {
+        "area": "data",
+        "origin": "AI reading",
+        "source": "R1"
+      }
+    }
+  ],
+  "constraint_profiles_passed": 6,
+  "profile_count": 6,
+  "rank_examples_matched": 3,
+  "rank_example_count": 3,
+  "ai_starters": 15,
+  "available_programs": 15
+}

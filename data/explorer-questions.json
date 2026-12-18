@@ -1,0 +1,19 @@
+{
+  "interests": [
+    {"id":"I1","area":"systems","label":"Building or debugging software and systems"},
+    {"id":"I2","area":"data","label":"Finding patterns in numbers and evidence"},
+    {"id":"I3","area":"design","label":"Sketching, creating, and improving visual ideas"},
+    {"id":"I4","area":"people","label":"Listening to, presenting to, and helping people"},
+    {"id":"I5","area":"business","label":"Developing products, services, and new ventures"},
+    {"id":"I6","area":"organization","label":"Organizing schedules, resources, and processes"}
+  ],
+  "scenarios": [
+    {"id":"W1","prompt":"Your student team has a new idea. Which first activity would you enjoy most?","options":[{"id":"a","label":"Investigate the data and test assumptions","area":"data"},{"id":"b","label":"Build a small working prototype","area":"systems"},{"id":"c","label":"Sketch the user experience","area":"design"},{"id":"d","label":"Interview prospective customers","area":"people"}]},
+    {"id":"W2","prompt":"A university event has low participation. Which next step appeals to you?","options":[{"id":"a","label":"Compare demand and possible offers","area":"business"},{"id":"b","label":"Create a clearer visual message","area":"design"},{"id":"c","label":"Set up a reliable registration process","area":"organization"},{"id":"d","label":"Ask participants to explain their experience","area":"people"}]}
+  ],
+  "tasks": [
+    {"id":"K1","skill":"Data interpretation","type":"number","prompt":"Pilot A: 5 of 20 students reserve. Pilot B: 6 of 20 students reserve. What is Pilot B’s reservation rate as a percentage?","answer":"30","explanation":"6 ÷ 20 × 100 = 30%. This one answer observes a specific proportion-calculation skill."},
+    {"id":"K2","skill":"Logical sequencing","type":"choice","prompt":"A prototype requires completed interviews. A customer test requires a prototype. Which sequence satisfies both prerequisites?","options":[{"id":"a","label":"Customer test → interviews → prototype"},{"id":"b","label":"Interviews → prototype → customer test"},{"id":"c","label":"Prototype → customer test → interviews"}],"answer":"b","explanation":"Each prerequisite must be completed before its dependent task."},
+    {"id":"K3","skill":"Evidence-based communication","type":"choice","prompt":"Three of ten interviewees reported a problem. Which summary best reflects the evidence?","options":[{"id":"a","label":"Every student has the problem."},{"id":"b","label":"Nobody has the problem."},{"id":"c","label":"Three interviewees reported it; more evidence is needed before generalizing."}],"answer":"c","explanation":"The third statement reports the observation and its limited scope."}
+  ]
+}

@@ -5,6 +5,7 @@ const stages = ['diagnostic', 'study', 'assessment', 'decision', 'approved'];
 const labels = ['Diagnose gaps', 'Personalized study', 'Independent check', 'Founder decision', 'Approved brief'];
 let course = null, current = null, sessionId = null, busy = false, clockAnchor = 0;
 let decisionDraft = {};
+let explorationId = new URLSearchParams(location.search).get('exploration');
 const measured = {};
 
 function esc(value) {
@@ -44,7 +45,7 @@ async function start(mode) {
   setBusy(true);
   notify('Starting a local learning session…', 'busy');
   try {
-    const snapshot = await request('/api/session', {mode});
+    const snapshot = await request('/api/session', {mode, ...(explorationId?{exploration:explorationId}:{})});
     sessionId = snapshot.id;
     decisionDraft = {};
     useState(snapshot);
@@ -262,6 +263,13 @@ async function init() {
   try {course=await request('/api/course');render();}
   catch(error){notify(error.message,'error');}
   finally{setBusy(false);}
+  if(explorationId){
+    try {
+      const plan=await request('/api/explorer/context/'+encodeURIComponent(explorationId));
+      $('linkedPlan').hidden=false;
+      $('linkedPlan').innerHTML=`<strong>Approved exploration pathway · ${esc(plan.program)}</strong>${esc(plan.catalog.university)} (${esc(plan.catalog.academic_year)}) · ${esc(plan.courses.map(c=>c.id).join(', '))} · ${esc(plan.weekly_hours)} hours/week.<br>Venture goal: ${esc(plan.goal)}`;
+    } catch(error) {explorationId=null;notify(error.message,'error');}
+  }
   try {
     const result=await request('/api/health'); $('health').className=`pill ${result.ready?'':'offline'}`;
     $('health').innerHTML=`<i></i>${result.ready?'Local models ready':'Local models unavailable'}`;

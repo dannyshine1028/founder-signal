@@ -175,10 +175,11 @@ def case_expected():
 
 
 class Session:
-    def __init__(self, mode):
+    def __init__(self, mode, exploration=None):
         if mode not in ("agent", "manual"):
             raise ValueError("Choose assisted or manual study mode.")
         self.mode = mode
+        self.exploration = exploration
         self.stage = "diagnostic"
         self.started = time.monotonic()
         self.phase_started = self.started
@@ -259,6 +260,7 @@ class Session:
         pre = sum(r["correct"] for r in self.diagnostic) if self.diagnostic is not None else None
         post = sum(r["correct"] for r in self.post) if self.post is not None else None
         return {"mode":self.mode, "stage":self.stage, "diagnostic":self.diagnostic, "route":self.route,
+                "exploration":self.exploration,
                 "practice_complete":self.practices, "practice_feedback":self.practice_feedback,
                 "assessment":self.post, "pre_score":pre, "post_score":post, "stats":self.stats,
                 "decision_feedback":self.decision_feedback, "decision":self.decision,
@@ -269,10 +271,20 @@ class Session:
     def export(self):
         self.require("approved")
         d, case = self.decision, COURSE["case"]
+        exploration = ""
+        if self.exploration:
+            plan = self.exploration
+            catalog = plan["catalog"]
+            exploration = (f'## Approved exploration pathway\n\n{plan["program"]} · {catalog["university"]} ({catalog["academic_year"]})\n\n'
+                           f'Catalog: {"Synthetic example" if catalog["synthetic"] else catalog["source_url"]}\n\n'
+                           f'Venture goal: {plan["goal"]}\n\nLearner rationale: {plan["rationale"]}\n\n'
+                           f'Proposed courses: {", ".join(c["id"]+" · "+c["title"] for c in plan["courses"])}\n\n'
+                           f'Weekly plan: {plan["weekly_hours"]} hours; {plan["credits"]} proposed credits.\n\n')
         return (f'# Learn2Decide — Approved pricing experiment\n\nSynthetic case: {case["title"]}\n\n'
                 f'- Diagnostic: {sum(r["correct"] for r in self.diagnostic)}/5\n'
                 f'- Independent check: {sum(r["correct"] for r in self.post)}/5\n'
                 f'- Workflow time: {self.elapsed()} seconds ({self.mode} mode)\n\n'
+                + exploration +
                 f'## Checked calculations\n\n| Option | Price | Contribution | Break-even units |\n|---|---:|---:|---:|\n'
                 f'| A | ¥{case["price_a"]:,} | ¥{d["calculations"]["margin_a"]:,} | {d["calculations"]["break_even_a"]} |\n'
                 f'| B | ¥{case["price_b"]:,} | ¥{d["calculations"]["margin_b"]:,} | {d["calculations"]["break_even_b"]} |\n\n'

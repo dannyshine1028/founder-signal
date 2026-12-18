@@ -8,10 +8,12 @@ import secrets
 from threading import Lock
 
 from learning import ModelError, Session, course_public, health
+from explorer import analyze as analyze_exploration, approve as approve_exploration, public_sample
 
 
 ROOT = Path(__file__).resolve().parent
 SESSIONS = {}
+EXPLORATIONS = {}
 STORE_LOCK = Lock()
 
 
@@ -36,6 +38,16 @@ class Handler(SimpleHTTPRequestHandler):
             return self.reply(course_public())
         if self.path == "/api/health":
             return self.reply(health())
+        if self.path == "/api/explorer":
+            return self.reply(public_sample())
+        if self.path.startswith("/api/explorer/context/"):
+            identifier = self.path.rsplit("/", 1)[-1]
+            with STORE_LOCK:
+                entry = EXPLORATIONS.get(identifier)
+                approved = entry.get("approved") if entry else None
+            if not approved:
+                return self.reply({"error":"Approved exploration plan is unavailable. Return to the explorer to create a new plan."}, 404)
+            return self.reply(approved)
         if self.path.startswith("/api/"):
             return self.reply({"error":"Unknown route."}, 404)
         return super().do_GET()
@@ -43,13 +55,34 @@ class Handler(SimpleHTTPRequestHandler):
     def do_POST(self):
         try:
             length = int(self.headers.get("Content-Length", "0"))
-            if length <= 0 or length > 32768:
+            if length <= 0 or length > 65536:
                 raise ValueError("Invalid request size.")
             payload = json.loads(self.rfile.read(length))
             if not isinstance(payload, dict):
                 raise ValueError("Provide a JSON object.")
+            if self.path == "/api/explorer/analyze":
+                result = analyze_exploration(payload)
+                identifier = secrets.token_urlsafe(20)
+                with STORE_LOCK:
+                    EXPLORATIONS[identifier] = {"result":result, "approved":None}
+                return self.reply({"id":identifier, **result})
+            if self.path == "/api/explorer/approve":
+                with STORE_LOCK:
+                    entry = EXPLORATIONS.get(payload.get("id"))
+                    if not entry:
+                        return self.reply({"error":"Exploration plan expired. Analyze again."}, 404)
+                    approved = approve_exploration(entry["result"],payload)
+                    entry["approved"] = approved
+                return self.reply({**approved,"lab_url":"/?exploration="+payload["id"]})
             if self.path == "/api/session":
-                session = Session(payload.get("mode"))
+                exploration = None
+                if payload.get("exploration"):
+                    with STORE_LOCK:
+                        entry = EXPLORATIONS.get(payload["exploration"])
+                        exploration = entry.get("approved") if entry else None
+                    if not exploration:
+                        raise ValueError("Approved exploration plan is unavailable. Start a new plan or open the pricing lab directly.")
+                session = Session(payload.get("mode"),exploration)
                 identifier = secrets.token_urlsafe(20)
                 with STORE_LOCK:
                     SESSIONS[identifier] = (session, Lock())

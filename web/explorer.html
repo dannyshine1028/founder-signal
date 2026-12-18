@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learn2Decide — Major & Learning Explorer</title>
+  <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/explorer.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">L</span><span>Learn<span>2</span>Decide</span></div>
+    <div class="side-label">WORKSPACE</div>
+    <nav aria-label="Workspace">
+      <a class="journey-item active" href="/explorer.html"><span>1</span><div>Major explorer</div></a>
+      <a class="journey-item" href="/"><span>2</span><div>Founder learning lab</div></a>
+    </nav>
+    <div class="side-bottom"><div class="online-dot"></div><div><strong>Local AI</strong><small>Free open-weight models</small></div></div>
+  </aside>
+  <main>
+    <header class="top"><span>Workspace <span class="slash">/</span> Major &amp; Learning Explorer</span><span id="health" class="pill neutral"><i></i> Checking models</span></header>
+    <div class="hero"><div><div class="eyebrow">STUDENT FOUNDER · LEARNING EXPLORATION</div><h1>Find a path that<br>fits your goals.</h1><p>Connect your interests, observed skills and university courses to a practical learning plan for your venture.</p></div><a class="button secondary" href="/">Pricing learning lab →</a></div>
+    <div class="project-strip card"><span class="project-icon">✦</span><div><strong id="catalogName">Loading course catalog</strong><p id="catalogYear">Program and course information</p></div><span id="catalogBadge" class="pill neutral">Catalog</span><label class="button secondary small import-catalog">Import catalog JSON<input id="catalogFile" type="file" accept=".json,application/json" hidden></label></div>
+    <div id="message" class="notice" role="status" hidden></div>
+    <div class="layout explorer-layout">
+      <section class="card workspace" id="inputPanel">
+        <div class="section-heading"><div><h2>Explore your interests and skills</h2><p>Use a short set of responses, three tasks and your own learning goal. You can review and revise all suggestions.</p></div><button id="example" class="button secondary small" type="button">Load sample profile</button></div>
+        <form id="profileForm">
+          <section class="explorer-section"><h3>1. Your university context</h3><div class="form-grid">
+            <label>Study year<select name="year" required><option value="1">Year 1</option><option value="2">Year 2</option><option value="3">Year 3</option><option value="4">Year 4</option><option value="5">Year 5</option><option value="6">Year 6</option></select></label>
+            <label>Term<select name="term" required><option value="spring">Spring</option><option value="fall">Fall</option></select></label>
+            <label>Current major (optional)<select name="current_program" id="currentProgram"><option value="">Undecided / exploring</option></select></label>
+            <label>Available hours per week<input name="hours" type="number" min="1" max="20" value="6" required></label>
+            <label>Available credits<input name="credits" type="number" min="1" max="20" value="6" required></label>
+          </div><details class="completed"><summary>Previously completed courses (optional)</summary><div id="completedCourses" class="completed-list"></div></details>
+          <label class="form-label">Venture or learning goal<textarea name="goal" maxlength="300" rows="3" placeholder="For example, learn to evaluate pricing for my campus startup." required></textarea></label></section>
+          <section class="explorer-section"><h3>2. Activities that interest you</h3><p class="subtle">Rate enjoyment from 1 (low) to 5 (high).</p><div id="interestItems" class="interest-grid"></div></section>
+          <section class="explorer-section"><h3>3. How you choose to approach problems</h3><div id="scenarioItems"></div></section>
+          <section class="explorer-section"><h3>4. Three short skill observations</h3><p class="subtle">Answer independently. These observations capture a few specific skills.</p><div id="taskItems"></div></section>
+          <section class="explorer-section"><h3>5. Reflect in your own words</h3><label class="form-label">Hobbies, project interests, or a time you enjoyed solving a problem<textarea name="reflection" maxlength="500" rows="4" placeholder="Describe what you enjoy and how you approached it. Avoid names or personal identifiers." required></textarea></label></section>
+          <div class="footer-actions"><button id="analyze" class="button primary" type="submit">Analyze &amp; build learning paths →</button></div>
+        </form>
+      </section>
+      <aside class="right">
+        <section class="card panel"><h2>What the explorer evaluates</h2><div class="concept"><span class="concept-icon">I</span><div><strong>Self-reported interests</strong><small>Activities you enjoy and want to explore.</small></div></div><div class="concept"><span class="concept-icon">W</span><div><strong>Approach preferences</strong><small>Your chosen ways of working in example situations.</small></div></div><div class="concept"><span class="concept-icon">K</span><div><strong>Observed skills</strong><small>Correctness on three specific tasks, with feedback.</small></div></div><p class="subtle">The exploration ranking helps identify starting points. It is an exploratory aid and has not been validated as an aptitude test.</p></section>
+        <section class="card panel"><h2>University evidence</h2><p id="catalogNote" class="subtle">A fictional catalog is provided for the prototype. Import an official-catalog-derived JSON file to use your university’s structure.</p><dl><div><dt>Programs</dt><dd id="programCount">—</dd></div><div><dt>Courses</dt><dd id="courseCount">—</dd></div><div><dt>Constraints</dt><dd>Year, term, prerequisites, hours, credits</dd></div></dl></section>
+        <section class="card panel"><h2>Local AI</h2><p class="subtle">All-MiniLM ranks programs and courses against your stated goal and reflection. Qwen3 proposes a starter among eligible courses. Rules check the catalog constraints.</p><dl><div><dt>Paid requests</dt><dd>0</dd></div><div><dt>Decision</dt><dd>Student-owned</dd></div></dl></section>
+      </aside>
+    </div>
+    <section id="resultPanel" hidden>
+      <div class="section-heading results-heading"><div><div class="eyebrow">YOUR EXPLORATION PROFILE</div><h2>Compare your pathways</h2><p>Inspect the evidence and choose the program to explore. Reopen your answers any time.</p></div><button id="edit" type="button" class="button secondary">Edit answers</button></div>
+      <div id="profileCards" class="profile-grid"></div>
+      <div class="rank-header"><h2>Program and course options</h2><span class="small-pill">Transparent exploration ranking</span></div>
+      <div id="programCards" class="program-grid"></div>
+      <section class="card workspace plan-panel" id="planPanel" hidden>
+        <div class="section-heading"><div><h2 id="planTitle">Your proposed pathway</h2><p id="planSummary"></p></div><span class="small-pill">Human checkpoint</span></div>
+        <div id="planWeeks" class="week-grid"></div>
+        <form id="approveForm"><label class="form-label">Your reason for choosing this path<textarea name="rationale" minlength="10" maxlength="500" rows="3" required placeholder="Which interests, skills and venture goals informed your choice?"></textarea></label><label class="confirm"><input type="checkbox" name="confirmed" required><span>I reviewed my answers, the course catalog and its constraints. I choose this exploration pathway and will verify actual enrollment requirements with my university.</span></label><div class="footer-actions"><button class="button primary" id="approvePlan" type="submit">Approve my learning plan</button></div></form>
+        <div id="approvedPlan" class="approved-banner" hidden><strong>Learning path approved</strong><p id="approvedSummary"></p><div class="footer-actions"><button id="downloadPlan" class="button secondary" type="button">Download plan</button><a id="continueLab" class="button primary" href="/">Apply learning in the founder lab →</a></div></div>
+      </section>
+      <section class="card panel evidence-summary"><h2>AI processing evidence</h2><p id="runStats" class="subtle"></p><p class="subtle">Model-selected courses come from the eligible list. The rank reflects the questionnaire and semantic relevance, and does not estimate your probability of success in a major.</p></section>
+    </section>
+    <footer>Learn2Decide · AI Agents for Founders Challenge — HETIC 2026</footer>
+  </main><script src="/explorer.js" defer></script>
+</body>
+</html>
