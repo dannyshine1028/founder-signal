@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learn2Decide — Evidence-led learning</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">L</span><span>Learn<span>2</span>Decide</span></div>
+    <div class="side-label">LEARNING SPRINT</div>
+    <nav id="journey" aria-label="Learning steps"></nav>
+    <div class="side-bottom"><div class="online-dot"></div><div><strong>Local AI</strong><small>Free open-weight models</small></div></div>
+  </aside>
+  <main>
+    <header class="top"><span>Workspace <span class="slash">/</span> Founder learning lab</span><span id="health" class="pill neutral"><i></i> Checking models</span></header>
+    <div class="hero">
+      <div><div class="eyebrow">STUDENT FOUNDER · PRICING LAB</div><h1>Learn what matters.<br>Decide with evidence.</h1><p>Identify knowledge gaps, practice the missing concepts, and turn your understanding into a real founder decision.</p></div>
+      <div class="mode-actions"><button id="manualStart" class="button secondary">Manual comparison</button><button id="agentStart" class="button primary">Start adaptive sprint →</button></div>
+    </div>
+    <div class="project-strip card"><span class="project-icon">↗</span><div><strong>Campus design-service pilot</strong><p>Unit economics · Break-even · Price validation</p></div><span class="pill neutral">Synthetic training case</span><span class="strip-time" id="timer">00:00</span></div>
+    <div class="metric-grid">
+      <article class="card metric"><span>Initial understanding</span><strong id="preScore">—</strong><small>Diagnostic · 5 questions</small></article>
+      <article class="card metric"><span>Focused learning</span><strong id="routeMetric">—</strong><small id="routeDetail">3 concepts available</small></article>
+      <article class="card metric"><span>Independent check</span><strong id="postScore">—</strong><small id="scoreDetail">New questions · no hints</small></article>
+      <article class="card metric green"><span>Planned study time</span><strong id="studyEstimate">—</strong><small id="estimateDetail">Estimate from lesson lengths</small></article>
+    </div>
+    <div id="message" class="notice" role="status" hidden></div>
+    <div class="layout">
+      <section id="workspace" class="card workspace" aria-live="polite"></section>
+      <aside class="right">
+        <section class="card panel"><div class="panel-head"><h2>Concept map</h2><span class="small-pill" id="modeLabel">Ready</span></div><div id="conceptMap"></div><div id="mapNote" class="subtle"></div></section>
+        <section class="card panel"><h2>Time comparison</h2><p class="subtle">Measured sessions on this device</p><div class="time-row"><span>Full study route</span><strong id="manualTime">—</strong></div><div class="bar"><div id="manualBar" class="bar-fill manual"></div></div><div class="time-row"><span>Adaptive route</span><strong id="adaptiveTime">—</strong></div><div class="bar"><div id="adaptiveBar" class="bar-fill adaptive"></div></div><p id="timeDetail" class="subtle time-note">Complete both workflows to compare elapsed time. Planned study blocks are an estimate.</p></section>
+        <section class="card panel"><h2>AI runtime evidence</h2><p class="subtle">Local Ollama · no paid API</p><dl><div><dt>Source retrieval</dt><dd>All-MiniLM</dd></div><div><dt>Hint selection</dt><dd>Qwen3 0.6B</dd></div><div><dt>AI time</dt><dd id="aiTime">—</dd></div><div><dt>Embedding / chat calls</dt><dd id="calls">—</dd></div><div><dt>Chat input / output tokens</dt><dd id="tokens">—</dd></div><div><dt>Paid requests</dt><dd>0</dd></div></dl></section>
+      </aside>
+    </div>
+    <footer>Learn2Decide · AI Agents for Founders Challenge — HETIC 2026</footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>

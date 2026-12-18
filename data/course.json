@@ -1,0 +1,354 @@
+{
+  "id": "pricing-101",
+  "title": "From classroom to your first price test",
+  "objective": "Use unit economics and customer evidence to design an initial pricing experiment for a student-run project.",
+  "synthetic": true,
+  "concepts": [
+    {
+      "id": "margin",
+      "title": "Contribution margin",
+      "minutes": 4,
+      "summary": "Distinguish revenue, fixed costs and variable costs; compute the contribution per sale."
+    },
+    {
+      "id": "break_even",
+      "title": "Break-even volume",
+      "minutes": 4,
+      "summary": "Calculate the number of sales needed to cover fixed costs and handle rounding."
+    },
+    {
+      "id": "validation",
+      "title": "Price validation",
+      "minutes": 4,
+      "summary": "Separate a calculated break-even volume from customer demand and design a pricing experiment."
+    }
+  ],
+  "sources": [
+    {
+      "id": "S01",
+      "concept": "margin",
+      "title": "Unit contribution formula",
+      "text": "The contribution margin per unit is the selling price minus the variable cost per unit. For example, a service priced at ¥800 with a variable cost of ¥250 contributes ¥550 per sale toward covering fixed costs. Fixed costs are expenses incurred regardless of unit sales.",
+      "hints": [
+        {
+          "id": "H01",
+          "text": "Start with one sale. Subtract the cost that changes with each sale from its selling price."
+        },
+        {
+          "id": "H02",
+          "text": "Write the selling price and per-sale cost separately, then calculate their difference."
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "concept": "margin",
+      "title": "Fixed cost versus variable cost",
+      "text": "A one-time venue fee is a fixed cost. Packaging required for each item is a variable cost. Revenue per sale is the full price, while unit contribution accounts for the variable cost. Fixed costs are covered by the combined contributions from all sales.",
+      "hints": [
+        {
+          "id": "H03",
+          "text": "Ask which cost changes when you sell one more item. Use that per-item cost in the margin calculation."
+        },
+        {
+          "id": "H04",
+          "text": "Imagine one extra sale. The venue fee stays the same, while packaging increases."
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "concept": "break_even",
+      "title": "Break-even formula",
+      "text": "With a positive contribution margin, break-even units equal fixed costs divided by contribution margin per unit, rounded up to a whole unit. With fixed costs of ¥5,000 and a contribution of ¥450, the quotient is 11.11, so 12 sales are required. A zero or negative contribution cannot cover positive fixed costs through more sales.",
+      "hints": [
+        {
+          "id": "H05",
+          "text": "Compute contribution per sale first. Divide the fixed cost by that contribution."
+        },
+        {
+          "id": "H06",
+          "text": "A fractional result is insufficient for actual unit sales. Round upward to the next whole sale."
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "concept": "break_even",
+      "title": "Check a break-even result",
+      "text": "To verify break-even, multiply the proposed number of sales by contribution per sale and compare the result with fixed costs. The previous whole number of sales should produce less than the fixed cost. For ¥6,200 fixed costs and ¥600 contribution, 11 sales cover costs, while 10 sales do not.",
+      "hints": [
+        {
+          "id": "H07",
+          "text": "Multiply your proposed whole number of sales by contribution. Does it reach the fixed cost?"
+        },
+        {
+          "id": "H08",
+          "text": "Compare the two nearest whole numbers of sales and find the first one that covers fixed costs."
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "concept": "validation",
+      "title": "A model does not measure demand",
+      "text": "A break-even calculation determines the required sales at a particular price and cost. It provides a financial feasibility threshold. It does not establish that enough customers will buy at that price. Compare the threshold with actual customer evidence, and make uncertainty visible in a price decision.",
+      "hints": [
+        {
+          "id": "H09",
+          "text": "Distinguish the number of buyers needed from the number who have demonstrated willingness to buy."
+        },
+        {
+          "id": "H10",
+          "text": "Name the customer evidence that is currently missing before choosing a price hypothesis."
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "concept": "validation",
+      "title": "Design a small pricing experiment",
+      "text": "A founder can compare two price hypotheses by showing the same offer to comparable prospective customers. Record the price, sample size, willingness to reserve or buy, and the reasons for declining. Label the test assumptions and use the result to reconsider the planned offer.",
+      "hints": [
+        {
+          "id": "H11",
+          "text": "Keep the offer comparable and change the price. Decide what customer response you will record."
+        },
+        {
+          "id": "H12",
+          "text": "Define a small sample of prospective customers and record interest and reasons for declining."
+        }
+      ]
+    }
+  ],
+  "diagnostic": [
+    {
+      "id": "D1",
+      "concept": "margin",
+      "type": "number",
+      "prompt": "A service costs ¥250 in variable costs per sale and sells for ¥900. What is its unit contribution in yen?",
+      "answer": "650",
+      "source": "S01",
+      "explanation": "Subtract the per-sale variable cost from the selling price."
+    },
+    {
+      "id": "D2",
+      "concept": "margin",
+      "type": "choice",
+      "prompt": "Which expense is variable for a student pop-up shop?",
+      "options": [
+        {
+          "id": "a",
+          "label": "One-time venue rental"
+        },
+        {
+          "id": "b",
+          "label": "Packaging for every sale"
+        },
+        {
+          "id": "c",
+          "label": "A fixed setup fee"
+        }
+      ],
+      "answer": "b",
+      "source": "S02",
+      "explanation": "Packaging changes with the number of units sold."
+    },
+    {
+      "id": "D3",
+      "concept": "break_even",
+      "type": "number",
+      "prompt": "Fixed costs are ¥9,000, the price is ¥850 and variable cost is ¥400. How many sales are needed to break even?",
+      "answer": "20",
+      "source": "S03",
+      "explanation": "The contribution is ¥450. Divide ¥9,000 by ¥450."
+    },
+    {
+      "id": "D4",
+      "concept": "break_even",
+      "type": "choice",
+      "prompt": "A break-even calculation produces 8.2 sales. What is the minimum whole number of sales?",
+      "options": [
+        {
+          "id": "a",
+          "label": "8"
+        },
+        {
+          "id": "b",
+          "label": "8.2"
+        },
+        {
+          "id": "c",
+          "label": "9"
+        }
+      ],
+      "answer": "c",
+      "source": "S04",
+      "explanation": "Round upward to ensure total contribution covers fixed costs."
+    },
+    {
+      "id": "D5",
+      "concept": "validation",
+      "type": "choice",
+      "prompt": "One proposed price has a lower break-even volume. What still needs customer evidence?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Whether enough customers will pay that price"
+        },
+        {
+          "id": "b",
+          "label": "Whether the spreadsheet can calculate division"
+        },
+        {
+          "id": "c",
+          "label": "Nothing, because the lower threshold guarantees sales"
+        }
+      ],
+      "answer": "a",
+      "source": "S05",
+      "explanation": "A required sales volume and observed customer demand are different quantities."
+    }
+  ],
+  "practice": [
+    {
+      "id": "P1",
+      "concept": "margin",
+      "type": "number",
+      "prompt": "A project sells for ¥1,250 with ¥450 variable cost per sale. Calculate unit contribution in yen.",
+      "answer": "800",
+      "source": "S01",
+      "explanation": "1,250 − 450 = 800 yen of contribution per sale."
+    },
+    {
+      "id": "P2",
+      "concept": "break_even",
+      "type": "number",
+      "prompt": "Fixed costs are ¥9,100, price is ¥850, and variable cost is ¥250. Find the minimum whole sales required.",
+      "answer": "16",
+      "source": "S03",
+      "explanation": "Contribution is ¥600 and 9,100 ÷ 600 = 15.1667. Round up to 16."
+    },
+    {
+      "id": "P3",
+      "concept": "validation",
+      "type": "choice",
+      "prompt": "A team has two prices with different break-even thresholds. What is the most informative next step?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Select the more expensive option without testing"
+        },
+        {
+          "id": "b",
+          "label": "Test willingness to reserve the same offer at both prices and record responses"
+        },
+        {
+          "id": "c",
+          "label": "Assume every student will buy"
+        }
+      ],
+      "answer": "b",
+      "source": "S06",
+      "explanation": "Evidence from comparable customer groups helps validate demand at different prices."
+    }
+  ],
+  "assessment": [
+    {
+      "id": "A1",
+      "concept": "margin",
+      "type": "number",
+      "prompt": "A campus service sells for ¥1,400 and costs ¥550 for each delivery. What is the unit contribution in yen?",
+      "answer": "850",
+      "source": "S01",
+      "explanation": "1,400 − 550 = 850."
+    },
+    {
+      "id": "A2",
+      "concept": "margin",
+      "type": "choice",
+      "prompt": "A team pays a single monthly workshop fee regardless of sales. How should this fee be classified?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Fixed cost"
+        },
+        {
+          "id": "b",
+          "label": "Variable cost for every sale"
+        },
+        {
+          "id": "c",
+          "label": "Unit contribution"
+        }
+      ],
+      "answer": "a",
+      "source": "S02",
+      "explanation": "The workshop fee does not vary with the number of sales."
+    },
+    {
+      "id": "A3",
+      "concept": "break_even",
+      "type": "number",
+      "prompt": "A pilot has fixed costs of ¥15,600, price ¥1,300, and per-sale variable cost ¥500. Find its break-even sales volume.",
+      "answer": "20",
+      "source": "S03",
+      "explanation": "Unit contribution is ¥800. 15,600 ÷ 800 = 19.5, requiring 20 sales."
+    },
+    {
+      "id": "A4",
+      "concept": "break_even",
+      "type": "choice",
+      "prompt": "Fixed costs are positive, but the price is equal to the variable cost per unit. What is the break-even volume?",
+      "options": [
+        {
+          "id": "a",
+          "label": "One sale"
+        },
+        {
+          "id": "b",
+          "label": "No finite number of sales covers the fixed costs"
+        },
+        {
+          "id": "c",
+          "label": "Always zero"
+        }
+      ],
+      "answer": "b",
+      "source": "S03",
+      "explanation": "Each sale contributes zero toward fixed costs."
+    },
+    {
+      "id": "A5",
+      "concept": "validation",
+      "type": "choice",
+      "prompt": "A price test reaches only 3 interested buyers out of 20 prospective students. The assumed demand was much higher. What should the founder do?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Review the demand assumption and test or revise the offer"
+        },
+        {
+          "id": "b",
+          "label": "Record 20 sales as if everyone bought"
+        },
+        {
+          "id": "c",
+          "label": "Ignore the test because the margin is positive"
+        }
+      ],
+      "answer": "a",
+      "source": "S06",
+      "explanation": "Observed responses are evidence for reviewing the demand assumption."
+    }
+  ],
+  "case": {
+    "title": "Campus design-service pilot",
+    "description": "A fictional student team is comparing two fixed-price packages for a small campus design service. No customer purchase data has been collected yet.",
+    "fixed": 14000,
+    "variable": 300,
+    "price_a": 1000,
+    "price_b": 1500,
+    "currency": "JPY"
+  }
+}

@@ -3,3 +3,4 @@ __pycache__/
 .env
 *.webm
 .DS_Store
+docs/demo.mp4

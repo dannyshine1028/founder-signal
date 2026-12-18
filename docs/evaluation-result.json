@@ -1,0 +1,267 @@
+{
+  "measured_at_utc": "2026-12-18T05:09:07.213848+00:00",
+  "profiles": [
+    {
+      "profile": "mastered",
+      "expected": [],
+      "actual": [],
+      "correct": true,
+      "sources_verified": true,
+      "ai_selected_hints": 0,
+      "lessons": 0,
+      "stats": {
+        "embedding_calls": 0,
+        "chat_calls": 0,
+        "embedding_tokens": 0,
+        "prompt_tokens": 0,
+        "output_tokens": 0,
+        "model_errors": 0,
+        "seconds": 0.0
+      },
+      "route": []
+    },
+    {
+      "profile": "margin gap",
+      "expected": [
+        "margin"
+      ],
+      "actual": [
+        "margin"
+      ],
+      "correct": true,
+      "sources_verified": true,
+      "ai_selected_hints": 1,
+      "lessons": 1,
+      "stats": {
+        "embedding_calls": 1,
+        "chat_calls": 1,
+        "embedding_tokens": 444,
+        "prompt_tokens": 344,
+        "output_tokens": 12,
+        "model_errors": 0,
+        "seconds": 31.67
+      },
+      "route": [
+        {
+          "concept": "margin",
+          "sources": [
+            "S01",
+            "S02"
+          ],
+          "similarity": 0.637,
+          "reason": "2 diagnostic answer(s) need practice",
+          "hint": {
+            "id": "H02",
+            "text": "Write the selling price and per-sale cost separately, then calculate their difference."
+          },
+          "hint_origin": "AI-selected"
+        }
+      ]
+    },
+    {
+      "profile": "rounding gap",
+      "expected": [
+        "break_even"
+      ],
+      "actual": [
+        "break_even"
+      ],
+      "correct": true,
+      "sources_verified": true,
+      "ai_selected_hints": 1,
+      "lessons": 1,
+      "stats": {
+        "embedding_calls": 1,
+        "chat_calls": 1,
+        "embedding_tokens": 425,
+        "prompt_tokens": 275,
+        "output_tokens": 12,
+        "model_errors": 0,
+        "seconds": 0.81
+      },
+      "route": [
+        {
+          "concept": "break_even",
+          "sources": [
+            "S04",
+            "S03"
+          ],
+          "similarity": 0.655,
+          "reason": "1 diagnostic answer(s) need practice",
+          "hint": {
+            "id": "H08",
+            "text": "Compare the two nearest whole numbers of sales and find the first one that covers fixed costs."
+          },
+          "hint_origin": "AI-selected"
+        }
+      ]
+    },
+    {
+      "profile": "demand gap",
+      "expected": [
+        "validation"
+      ],
+      "actual": [
+        "validation"
+      ],
+      "correct": true,
+      "sources_verified": true,
+      "ai_selected_hints": 1,
+      "lessons": 1,
+      "stats": {
+        "embedding_calls": 1,
+        "chat_calls": 1,
+        "embedding_tokens": 424,
+        "prompt_tokens": 252,
+        "output_tokens": 12,
+        "model_errors": 0,
+        "seconds": 1.11
+      },
+      "route": [
+        {
+          "concept": "validation",
+          "sources": [
+            "S05",
+            "S06"
+          ],
+          "similarity": 0.703,
+          "reason": "1 diagnostic answer(s) need practice",
+          "hint": {
+            "id": "H09",
+            "text": "Distinguish the number of buyers needed from the number who have demonstrated willingness to buy."
+          },
+          "hint_origin": "AI-selected"
+        }
+      ]
+    },
+    {
+      "profile": "demo profile",
+      "expected": [
+        "break_even",
+        "validation"
+      ],
+      "actual": [
+        "break_even",
+        "validation"
+      ],
+      "correct": true,
+      "sources_verified": true,
+      "ai_selected_hints": 2,
+      "lessons": 2,
+      "stats": {
+        "embedding_calls": 1,
+        "chat_calls": 2,
+        "embedding_tokens": 490,
+        "prompt_tokens": 633,
+        "output_tokens": 24,
+        "model_errors": 0,
+        "seconds": 1.6
+      },
+      "route": [
+        {
+          "concept": "break_even",
+          "sources": [
+            "S04",
+            "S03"
+          ],
+          "similarity": 0.757,
+          "reason": "2 diagnostic answer(s) need practice",
+          "hint": {
+            "id": "H08",
+            "text": "Compare the two nearest whole numbers of sales and find the first one that covers fixed costs."
+          },
+          "hint_origin": "AI-selected"
+        },
+        {
+          "concept": "validation",
+          "sources": [
+            "S05",
+            "S06"
+          ],
+          "similarity": 0.703,
+          "reason": "1 diagnostic answer(s) need practice",
+          "hint": {
+            "id": "H09",
+            "text": "Distinguish the number of buyers needed from the number who have demonstrated willingness to buy."
+          },
+          "hint_origin": "AI-selected"
+        }
+      ]
+    },
+    {
+      "profile": "all gaps",
+      "expected": [
+        "margin",
+        "break_even",
+        "validation"
+      ],
+      "actual": [
+        "margin",
+        "break_even",
+        "validation"
+      ],
+      "correct": true,
+      "sources_verified": true,
+      "ai_selected_hints": 3,
+      "lessons": 3,
+      "stats": {
+        "embedding_calls": 1,
+        "chat_calls": 3,
+        "embedding_tokens": 545,
+        "prompt_tokens": 977,
+        "output_tokens": 36,
+        "model_errors": 0,
+        "seconds": 1.07
+      },
+      "route": [
+        {
+          "concept": "margin",
+          "sources": [
+            "S01",
+            "S02"
+          ],
+          "similarity": 0.637,
+          "reason": "2 diagnostic answer(s) need practice",
+          "hint": {
+            "id": "H02",
+            "text": "Write the selling price and per-sale cost separately, then calculate their difference."
+          },
+          "hint_origin": "AI-selected"
+        },
+        {
+          "concept": "break_even",
+          "sources": [
+            "S04",
+            "S03"
+          ],
+          "similarity": 0.757,
+          "reason": "2 diagnostic answer(s) need practice",
+          "hint": {
+            "id": "H08",
+            "text": "Compare the two nearest whole numbers of sales and find the first one that covers fixed costs."
+          },
+          "hint_origin": "AI-selected"
+        },
+        {
+          "concept": "validation",
+          "sources": [
+            "S05",
+            "S06"
+          ],
+          "similarity": 0.703,
+          "reason": "1 diagnostic answer(s) need practice",
+          "hint": {
+            "id": "H09",
+            "text": "Distinguish the number of buyers needed from the number who have demonstrated willingness to buy."
+          },
+          "hint_origin": "AI-selected"
+        }
+      ]
+    }
+  ],
+  "route_matches": 6,
+  "profile_count": 6,
+  "verified_sources": 8,
+  "assigned_lessons": 8,
+  "ai_selected_hints": 8
+}
